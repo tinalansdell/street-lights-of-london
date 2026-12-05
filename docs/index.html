@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A companion to the Street Lights of London poster, with lighting stories from the 32 boroughs and the City of London.">
+<meta name="theme-color" content="#153a34">
+<title>Street Lights of London | Companion guide</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #183932;
+  --body: #292823;
+  --paper: #f9f5e9;
+  --line: #d0c5a8;
+  --accent: #765126;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 1.3rem; }
+body { margin: 0; background: var(--paper); color: var(--body); font: 1rem/1.65 var(--sans); }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible, input:focus-visible { outline: 2px solid #a06d22; outline-offset: 4px; }
+.wrap { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1.15rem, 5vw, 4rem); }
+.skip { position: fixed; left: 1rem; top: .6rem; transform: translateY(-160%); background: var(--paper); padding: .45rem .7rem; z-index: 3; }
+.skip:focus { transform: none; }
+.hero { background: radial-gradient(ellipse at 90% 20%, #315249 0, #173b33 52%, #12312b 100%); color: #fcf5e5; border-bottom: 4px solid #ba965f; }
+.hero-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 1.45rem; border-bottom: 1px solid #c9bd9b6b; font-size: .82rem; letter-spacing: .04em; }
+.hero-meta span { text-transform: uppercase; letter-spacing: .12em; }
+h1,h2,h3,p { margin: 0; }
+h1,h2,h3 { font-family: var(--serif); }
+h1 { margin-top: clamp(2.2rem, 7vw, 5.5rem); font-size: clamp(4rem, 9.5vw, 8.25rem); font-weight: normal; line-height: .91; letter-spacing: -.065em; }
+h1 em { color: #efc988; font-weight: normal; }
+.hero p { max-width: 34rem; margin-top: 1.65rem; color: #fcf5e5; font: clamp(1.16rem,2.4vw,1.45rem)/1.45 var(--serif); }
+.hero-action { display: inline-flex; align-items: center; gap: .8rem; margin: 1.65rem 0 clamp(2.5rem, 5vw, 4rem); padding: .65rem .9rem; background: #f4d49d; color: #183932; text-decoration: none; font-size: .85rem; font-weight: 700; }
+.hero-action:hover { background: #ffdfa8; }
+.intro { display: grid; grid-template-columns: 1fr 2fr; gap: 1.2rem 3rem; padding-block: clamp(2.5rem, 7vw, 4.3rem); }
+h2 { font-size: clamp(1.9rem, 4.4vw, 3.25rem); font-weight: normal; line-height: 1.05; color: var(--ink); letter-spacing: -.035em; }
+.intro p { max-width: 40rem; }
+.directory { background: #efe8d4; border-block: 1px solid var(--line); padding: clamp(1.1rem,4vw,2rem); }
+.directory-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1.2rem; padding-bottom: 1.3rem; border-bottom: 1px solid var(--line); }
+#search-tools { width: min(100%, 21rem); }
+#search-tools label { display: block; margin-bottom: .3rem; font-size: .8rem; font-weight: 650; }
+#search { width: 100%; min-height: 2.65rem; border: 1px solid #97896a; padding: .45rem .65rem; background: var(--paper); color: var(--body); border-radius: 0; font: inherit; font-size: .88rem; }
+.index-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .2rem 1rem; font-size: .9rem; }
+.index-list a { display: block; padding-block: .38rem; color: var(--ink); }
+.stories-head { margin-top: 3rem; display: flex; gap: .65rem 1.2rem; flex-wrap: wrap; align-items: baseline; }
+#search-status { font-size: .9rem; }
+.stories-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: clamp(1.5rem,5vw,4rem); margin-top: 1.05rem; margin-bottom: 3.5rem; }
+.story { border-top: 1px solid var(--line); padding: 1.45rem 0 2rem; }
+.story:target { border-top: 2px solid var(--accent); }
+.borough { color: var(--ink); font-size: .77rem; line-height: 1.35; font-weight: 750; letter-spacing: .075em; text-transform: uppercase; margin-bottom: .65rem; }
+h3 { color: var(--ink); font-size: clamp(1.6rem,3.5vw,2.45rem); font-weight: normal; line-height: 1.04; letter-spacing: -.035em; margin-bottom: .65rem; }
+.place { color: var(--accent); font-size: .83rem; font-weight: 650; margin-bottom: .8rem; }
+.story .copy + .copy { margin-top: .65rem; }
+.sources { margin: .85rem 0 0; color: var(--ink); font-size: .8rem; line-height: 1.55; }
+.sources a { display: inline-block; margin-right: .7rem; }
+footer { border-top: 1px solid var(--line); color: var(--ink); }
+footer nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; padding-block: 1.5rem; font-size: .85rem; }
+@media (max-width: 46rem) {
+  .intro, .stories-grid { grid-template-columns: 1fr; }
+  .index-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+    @bottom-right {
+      content: counter(page);
+      color: #554c3b;
+      font: 8pt Georgia, serif;
+    }
+  }
+  body { background: white; color: #222; font-size: 10.5pt; line-height: 1.45; }
+  .wrap { max-width: none; padding: 0; }
+  .hero { background: white; color: var(--ink); border: 0; }
+  h1 { font-size: 49pt; margin-top: 12pt; }
+  h1 em, .hero p { color: var(--ink); }
+  .hero p { margin-top: 12pt; font-size: 13pt; }
+  .hero-meta { padding-block: 0 4pt; }
+  .hero-meta a, .hero-action, #search-tools, #search-status, footer a, .skip { display: none; }
+  .intro { display: block; padding-block: 15pt; }
+  .intro h2 { margin-bottom: 5pt; }
+  .directory { background: white; padding: 10pt 0; break-inside: avoid; }
+  .directory-head { padding-bottom: 4pt; }
+  .index-list { grid-template-columns: repeat(4,minmax(0,1fr)); font-size: 9pt; gap: 0 5pt; }
+  .index-list a { padding: .1rem 0; }
+  #stories { break-before: page; }
+  .stories-head { margin-top: 0; }
+  .stories-grid { display: block; columns: 2; column-gap: 22pt; }
+  .story { break-inside: avoid; padding: 8pt 0 11pt; }
+  h2 { font-size: 20pt; }
+  h3 { font-size: 16pt; margin-bottom: 4pt; }
+  .borough, .place { font-size: 8pt; margin-bottom: 3pt; }
+  .sources { font-size: 8pt; margin-top: 5pt; }
+}
+
+.gallery {
+  display: flex;
+  align-items: start;
+  gap: clamp(.65rem,2vw,1rem);
+  margin-block: .95rem 1rem;
+}
+.gallery figure { margin: 0; flex: 1 1 0; min-width: 0; }
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 21rem;
+  object-fit: contain;
+  object-position: center;
+  background: #f0e9d8;
+}
+.gallery figure:only-child { max-width: 29rem; }
+.gallery figcaption { color: var(--ink); line-height: 1.42; font-size: .8rem; margin-top: .35rem; }
+.gallery figcaption span { display: block; font-size: .74rem; }
+.archive-views { margin-top: 1rem; padding: .7rem .8rem; border-left: 2px solid var(--line); font-size: .85rem; }
+.archive-views ul { margin: .2rem 0 0; padding-left: 1rem; }
+@media screen {
+  .stories-grid--illustrated { grid-template-columns: minmax(0,1fr); }
+  .stories-grid--illustrated .copy { max-width: 65ch; }
+}
+@media screen and (max-width: 46rem) {
+  .gallery { flex-direction: column; }
+  .gallery figure { flex: none; width: 100%; }
+  .gallery img { max-height: 32rem; }
+}
+@media screen and (min-width: 46.01rem) {
+  .stories-grid--illustrated .gallery { gap: clamp(1rem,2vw,1.7rem); }
+  .gallery figure:not(:only-child) img { max-height: 34rem; }
+}
+@media print {
+  .gallery { margin-block: 6pt 8pt; gap: 7pt; }
+  .gallery img { max-height: 99pt; }
+  .gallery figcaption, .gallery figcaption span, .archive-views { font-size: 8pt; }
+  .archive-views { margin-top: 5pt; padding: 2pt 5pt; }
+}
+
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#stories">Skip to the stories</a>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-meta"><span>Companion guide</span><a href="#index">Find a borough</a></div>
+    <h1>Street Lights<br>of <em>London</em></h1>
+    <p>The stories behind London’s street lamps, from the lamplighter’s round in Bexley to the lanterns over Ilford Broadway.</p>
+    <a class="hero-action" href="#stories">Read the stories <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="intro-title">
+    <h2 id="intro-title">A world of light above the street</h2>
+    <p>Even on a familiar street, there’s more to see in the lights overhead. An arm reaching over the carriageway, a maker’s mark cast into a base, or a new lantern on an old column can tell you how the street has changed. This guide follows the poster through all 32 boroughs and the City of London.</p>
+  </section>
+  <section class="directory" id="index" aria-labelledby="index-title">
+    <div class="directory-head">
+      <h2 id="index-title">Find a borough</h2>
+      <div id="search-tools" hidden>
+        <label for="search">Search by borough, street or fitting</label>
+        <input type="search" id="search" placeholder="Try gas lamps or St Mary Cray" autocomplete="off">
+      </div>
+    </div>
+    <nav aria-label="Borough index"><ul class="index-list"><li><a href="#barking-and-dagenham">Barking &amp; Dagenham</a></li>
+<li><a href="#barnet">Barnet</a></li>
+<li><a href="#bexley">Bexley</a></li>
+<li><a href="#brent">Brent</a></li>
+<li><a href="#bromley">Bromley</a></li>
+<li><a href="#camden">Camden</a></li>
+<li><a href="#city-of-london">City of London</a></li>
+<li><a href="#croydon">Croydon</a></li>
+<li><a href="#ealing">Ealing</a></li>
+<li><a href="#enfield">Enfield</a></li>
+<li><a href="#greenwich">Greenwich</a></li>
+<li><a href="#hackney">Hackney</a></li>
+<li><a href="#hammersmith-and-fulham">Hammersmith &amp; Fulham</a></li>
+<li><a href="#haringey">Haringey</a></li>
+<li><a href="#harrow">Harrow</a></li>
+<li><a href="#havering">Havering</a></li>
+<li><a href="#hillingdon">Hillingdon</a></li>
+<li><a href="#hounslow">Hounslow</a></li>
+<li><a href="#islington">Islington</a></li>
+<li><a href="#kensington-and-chelsea">Kensington &amp; Chelsea</a></li>
+<li><a href="#kingston-upon-thames">Kingston upon Thames</a></li>
+<li><a href="#lambeth">Lambeth</a></li>
+<li><a href="#lewisham">Lewisham</a></li>
+<li><a href="#merton">Merton</a></li>
+<li><a href="#newham">Newham</a></li>
+<li><a href="#redbridge">Redbridge</a></li>
+<li><a href="#richmond-upon-thames">Richmond upon Thames</a></li>
+<li><a href="#southwark">Southwark</a></li>
+<li><a href="#sutton">Sutton</a></li>
+<li><a href="#tower-hamlets">Tower Hamlets</a></li>
+<li><a href="#waltham-forest">Waltham Forest</a></li>
+<li><a href="#wandsworth">Wandsworth</a></li>
+<li><a href="#westminster">Westminster</a></li></ul></nav>
+  </section>
+  <section id="stories" aria-labelledby="stories-title">
+    <div class="stories-head"><h2 id="stories-title">Lighting stories</h2><p role="status" id="search-status"></p></div>
+    <div class="stories-grid"><article class="story" id="barking-and-dagenham" aria-labelledby="barking-and-dagenham-heading">
+<p class="borough">Barking &amp; Dagenham</p>
+<h3 id="barking-and-dagenham-heading">A street became a lighting showroom</h3>
+<p class="place">Barking · 1966</p>
+<p class="copy">An archive photograph from 1966 shows sample lamp posts erected together in Barking. With more than one design in view, the street became a place to compare two things usually noticed separately: the height of the column and the reach of the arm over the road.</p>
+<p class="copy">Compare that row with the quieter scene outside St Alban’s on the poster. Seen together, the photographs catch street lighting at two stages: as something being tried out, and as a fitting that becomes part of an ordinary street.</p>
+<p class="sources"><a href="https://boroughphotos.org/barkinganddagenham/lighting-showing-specially-erected-sample-lamp-posts-at-barking-1966/">Barking and Dagenham Archive Photos</a></p>
+</article>
+<article class="story" id="barnet" aria-labelledby="barnet-heading">
+<p class="borough">Barnet</p>
+<h3 id="barnet-heading">Light on the Great North Road</h3>
+<p class="place">High Barnet · High Street</p>
+<p class="copy">High Barnet grew up as a market town on the Great North Road. A historical directory records that the Barnet District Gas and Water Company supplied the town. A local gas supply connects the familiar High Street scene to the infrastructure needed to light it.</p>
+<p class="copy">Read the two street views side by side. The shopfronts and traffic tell you who used the street, while the height and spacing of the columns tell you what the lighting had to cover. The later view is especially good for following the columns along the road into the distance.</p>
+<p class="sources"><a href="https://leicester.contentdm.oclc.org/digital/api/collection/p16445coll4/id/43251/download">Historical directory of Hertfordshire</a></p>
+</article>
+<article class="story" id="bexley" aria-labelledby="bexley-heading">
+<p class="borough">Bexley</p>
+<h3 id="bexley-heading">The lamplighter’s round</h3>
+<p class="place">Bridgen School · around 1901</p>
+<p class="copy">Bexley’s local history booklet identifies a lamplighter outside Bridgen School around 1901. It’s a rare view of someone at work on a street lamp. The fitting was only one part of a service that depended on visiting each light in person.</p>
+<p class="copy">The booklet also traces local electricity generation on Bourne Road. The two accounts make a good pair: one centres on the person who kept an individual lamp alight, the other on the infrastructure the council built to supply lighting electrically.</p>
+<p class="sources"><a href="https://www.bexley.gov.uk/sites/default/files/2020-07/Changing-Times-education-booklet.pdf#page=22">Bexley Council’s Changing Times</a></p>
+</article>
+<article class="story" id="brent" aria-labelledby="brent-heading">
+<p class="borough">Brent</p>
+<h3 id="brent-heading">Three arms on one column</h3>
+<p class="place">Chamberlayne Road · Kensal Rise</p>
+<p class="copy">Brent’s conservation appraisal singles out the three-armed cast-iron column on Chamberlayne Road as a rare survival. Look at where its arms divide. It has the silhouette of a single piece of street furniture, but each branch gives a lamp its own position.</p>
+<p class="copy">The Stonebridge Park postcard on the poster gives the surviving column some visual context. Compare how prominent the ironwork is when it fills the picture with how easily a lamp can disappear into the background of a whole street.</p>
+<p class="sources"><a href="https://www.brent.gov.uk/-/media/files/resident-documents/planning-and-bc-documents/kensal_rise_ca_appraisal.pdf#page=29">Kensal Rise conservation appraisal</a></p>
+</article>
+<article class="story" id="bromley" aria-labelledby="bromley-heading">
+<p class="borough">Bromley</p>
+<h3 id="bromley-heading">New light inside old lanterns</h3>
+<p class="place">St Mary Cray · High Street</p>
+<p class="copy">The two views of St Mary Cray High Street bring the story down to one road. The railway arch is a useful reference in the later photograph, while the early view lets you look along the street and see how the lamps related to the buildings.</p>
+<p class="copy">Bromley Council records that heritage lanterns on streets including this one were fitted with replacement LED units inside their existing housings. From the pavement, the outline of the lantern is the familiar part. The change took place inside it.</p>
+<p class="sources"><a href="https://www.bromley.gov.uk/street-care-cleaning/street-lighting/2">Bromley Council’s lighting programme</a></p>
+<aside class="archive-views" aria-label="More archive photographs"><strong>More archive photographs</strong><ul><li><a href="https://boroughphotos.org/bromley/category/place/st-mary-cray/">St Mary Cray High Street, further archive views</a></li><li><a href="https://www.bblhs.org.uk/mary-moore-smc">St Mary Cray in 1964, Mary Moore Collection</a></li></ul></aside>
+</article>
+<article class="story" id="camden" aria-labelledby="camden-heading">
+<p class="borough">Camden</p>
+<h3 id="camden-heading">The cradle of an arc lamp</h3>
+<p class="place">Bloomsbury · McDowell column</p>
+<p class="copy">The McDowell column in Bloomsbury is evidence that early electric lighting had decorative ironwork of its own. Historic England identifies a Glasgow casting that still has its original arc-lamp cradle. The cradle is the part to look for near the top: it tells you about the equipment the column was made to support.</p>
+<p class="copy">The column is worth reading from bottom to top. Its elaborate base and shaft are part of the design, but the hardware at the top is what makes this particular survival informative.</p>
+<p class="sources"><a href="https://historicengland.org.uk/listing/the-list/list-entry/1113042">Historic England, entry 1113042</a></p>
+</article>
+<article class="story" id="city-of-london" aria-labelledby="city-of-london-heading">
+<p class="borough">City of London</p>
+<h3 id="city-of-london-heading">Two scales of lighting</h3>
+<p class="place">Gough Square and Bishopsgate</p>
+<p class="copy">Start with the close view at Gough Square, then step back with the historic street scene at Bishopsgate. One draws attention to a fitting in an intimate space. The other lets you see how a lamp sits against the length and scale of a major street.</p>
+<p class="copy">The City’s lighting service now manages street LEDs through a central system and also maintains a small stock of gas lanterns. The two approaches can coexist within a short walk of one another, much as the two street scales do.</p>
+<p class="sources"><a href="https://www.cityoflondon.gov.uk/services/streets/activities-on-the-highway/street-lighting">City Corporation street-lighting page</a></p>
+</article>
+<article class="story" id="croydon" aria-labelledby="croydon-heading">
+<p class="borough">Croydon</p>
+<h3 id="croydon-heading">Wires over North End</h3>
+<p class="place">North End · 1912</p>
+<p class="copy">Electric trams were running along North End by 1901. In the 1912 photograph, their overhead cables occupy the same part of the street as the lamp fittings. Follow the wires across the picture, then look for the shape of the lamp among them.</p>
+<p class="copy">It’s a close view of a practical problem. Shops and people needed light at street level, while trams needed a clear route and an overhead supply. Each service left its own hardware in the same busy space.</p>
+<p class="sources"><a href="https://croydon.moderngov.co.uk/Data/Cabinet/20141117/Agenda/cab20141117_09_04_appendix_36a7f.pdf%3Fcmte%3DCAB%26meet%3D30%26href%3D/akscroydon/images/att4501.pdf#page=18">Central Croydon conservation area appraisal</a></p>
+<aside class="archive-views" aria-label="More archive photographs"><strong>More archive photographs</strong><ul><li><a href="https://www.londonpicturearchive.org.uk/view-item?i=163141">Katharine Street and Croydon Town Hall, 1973</a></li></ul></aside>
+</article>
+<article class="story" id="ealing" aria-labelledby="ealing-heading">
+<p class="borough">Ealing</p>
+<h3 id="ealing-heading">An old lamp and a revived style</h3>
+<p class="place">Ealing Common and Northfields</p>
+<p class="copy">Ealing’s conservation appraisal records a cast-iron gas lamp on Ealing Common. In Northfields, a separate appraisal discusses the return of cream-and-green heritage columns. The two records tell different parts of the lighting story: the survival of an individual fitting and the later decision to bring a familiar style back.</p>
+<p class="copy">The details of base, shaft and lantern help you compare fittings. Local records can then tell you whether the object itself is old or whether the design has been used again.</p>
+<p class="sources"><a href="https://www.ealing.gov.uk/download/downloads/id/2095/ealing_common_area_appraisal.pdf#page=30">Ealing Common Conservation Area Character Appraisal</a> <a href="https://www.ealing.gov.uk/download/downloads/id/19333/northfields_-_full_appraisal.pdf#page=104">Northfields conservation appraisal</a></p>
+</article>
+<article class="story" id="enfield" aria-labelledby="enfield-heading">
+<p class="borough">Enfield</p>
+<h3 id="enfield-heading">Light where the market met the road</h3>
+<p class="place">Enfield Town · looking south</p>
+<p class="copy">Enfield Town’s road network and its market grew up together. The southward view on the poster makes that relationship easy to see. The shops line the route through town, and the long arms of the lamps carry light out over the carriageway.</p>
+<p class="copy">Look at where the column stands, then at how far its arm reaches. The difference shows why the shape of a fitting matters on a high street: the column sits at the edge while the light is needed farther out.</p>
+<p class="sources"><a href="https://www.enfield.gov.uk/__data/assets/pdf_file/0015/6450/heritage-conservation-and-countryside-information-enfield-town-caa.pdf#page=10">Enfield Town conservation appraisal</a></p>
+</article>
+<article class="story" id="greenwich" aria-labelledby="greenwich-heading">
+<p class="borough">Greenwich</p>
+<h3 id="greenwich-heading">Lighting a formal square</h3>
+<p class="place">Lower Grand Square · Old Royal Naval College</p>
+<p class="copy">Historic England records eight lamp standards around Lower Grand Square. The wide view makes their spacing as important as their appearance. Repeated around the square, the standards help mark its edges and keep the open space legible.</p>
+<p class="copy">Then look at the close view. A single lamp can read as an ornamental object, but its setting reveals why a matching group matters. A design that looks finely detailed up close also has to work as a repeated element at the scale of the buildings.</p>
+<p class="sources"><a href="https://historicengland.org.uk/listing/the-list/list-entry/1211376">Historic England, entry 1211376</a></p>
+</article>
+<article class="story" id="hackney" aria-labelledby="hackney-heading">
+<p class="borough">Hackney</p>
+<h3 id="hackney-heading">A lamp in a changing shopping street</h3>
+<p class="place">Dalston Lane · around 1905</p>
+<p class="copy">Hackney’s conservation appraisal uses a historic view of Dalston Lane to show how a residential street took on more shops and commercial uses. There is a lot going on at pavement level, so look just above the shopfronts to pick out the street lighting.</p>
+<p class="copy">The appraisal also notes how little historic street furniture remains in the area. The photograph preserves some of the practical things that tend to fall out of a streetscape as it changes, even when buildings or the road itself survive.</p>
+<p class="sources"><a href="https://hackney.moderngov.co.uk/documents/s52915/APPENDIX_A_-_Dalston_Lane_West_Conservation_Area_Appraisal.pdf">Dalston Lane West conservation appraisal</a></p>
+</article>
+<article class="story" id="hammersmith-and-fulham" aria-labelledby="hammersmith-and-fulham-heading">
+<p class="borough">Hammersmith &amp; Fulham</p>
+<h3 id="hammersmith-and-fulham-heading">Ironwork built into a bridge</h3>
+<p class="place">Putney Bridge · 1983 close-up</p>
+<p class="copy">At Bazalgette’s Putney Bridge, the iron standards are part of the bridge’s design. The 1983 close-up in the Historic England Archive lets you see the branching ironwork and the leaf-like forms around the base.</p>
+<p class="copy">The bridge listing records that lamps on the standards have been replaced. That makes it a particularly good example to read in layers: the bridge, the standards built into its sides, and the lighting equipment the ironwork has carried over time.</p>
+<p class="sources"><a href="https://historicengland.org.uk/images-books/photos/item/DD001578">Historic England Archive, DD001578</a> <a href="https://historicengland.org.uk/listing/the-list/list-entry/1357672">Historic England, entry 1357672</a></p>
+</article>
+<article class="story" id="haringey" aria-labelledby="haringey-heading">
+<p class="borough">Haringey</p>
+<h3 id="haringey-heading">A pair that kept its gas-era details</h3>
+<p class="place">Northwood Road · around 1895</p>
+<p class="copy">The two Northwood Road lamps originated as gas fittings and were subsequently electrified. Their twisted cast-iron shafts and frosted glazing make a distinctive pair. Historic England also records details associated with their earlier use, including the vents.</p>
+<p class="copy">Compare the two standards at the same height in the photograph. Because they repeat one another, it’s easier to separate deliberately made details from the effects of wear and later work. Start at the shafts, then follow them up to the lanterns.</p>
+<p class="sources"><a href="https://historicengland.org.uk/listing/the-list/list-entry/1431542">Historic England, entry 1431542</a></p>
+</article>
+<article class="story" id="harrow" aria-labelledby="harrow-heading">
+<p class="borough">Harrow</p>
+<h3 id="harrow-heading">A light at the toll gate</h3>
+<p class="place">South Hill Avenue · around 1920</p>
+<p class="copy">Harrow’s conservation appraisal reproduces a view of the toll gates on South Hill Avenue from around 1920. The lamp belongs to a particular stopping point on the road. Its position in the photograph matters at least as much as the design of the fitting itself.</p>
+<p class="copy">Compare the gate across the road with the lamp beside it. The gate tells you where people had to stop. The lamp shows where they needed to see, before the avenue became part of a larger suburban streetscape.</p>
+<p class="sources"><a href="https://www.harrow.gov.uk/downloads/file/24034/south-hill-ave-appraisal#page=1">South Hill Avenue conservation appraisal</a></p>
+</article>
+<article class="story" id="havering" aria-labelledby="havering-heading">
+<p class="borough">Havering</p>
+<h3 id="havering-heading">Light at garden-suburb scale</h3>
+<p class="place">Heath Drive · Gidea Park</p>
+<p class="copy">Heath Drive belongs to the garden suburb developed around the 1911 housing exhibition. The lantern’s setting is what makes this view distinctive. Set among trees and gardens, the slim standard keeps a low profile next to houses and garden boundaries.</p>
+<p class="copy">Compare it with the longer-armed fittings on the poster’s commercial streets. Here the lamp fits a more enclosed residential road. The date of the exhibition helps explain the setting, while the photograph shows how the fitting sits within it.</p>
+<p class="sources"><a href="https://www.havering.gov.uk/downloads/file/5488/gidea_park_conservation_area_appraisal.pdf#page=39">Havering Council’s Gidea Park appraisal</a></p>
+</article>
+<article class="story" id="hillingdon" aria-labelledby="hillingdon-heading">
+<p class="borough">Hillingdon</p>
+<h3 id="hillingdon-heading">From gasworks to trolleybus wires</h3>
+<p class="place">Uxbridge · High Street</p>
+<p class="copy">A gazetteer of the manufactured gas industry records a gasworks on Iver Road in Uxbridge by 1830. The Edwardian High Street photograph gives you a street-level view of the town where that infrastructure once operated.</p>
+<p class="copy">In the later trolleybus photograph, the street has acquired another kind of equipment overhead. Compare the lamp fittings with the wires. One set of hardware serves people using the road and pavement, while the other is arranged around the route of the vehicles.</p>
+<p class="sources"><a href="https://her.york.gov.uk/api/LibraryLink5WebServiceProxy/FetchResourceFromStub/7-0-2-1-9_27c9b0018259d82-70219_25777f642b966d6.pdf#page=559">The manufactured gas industry gazetteer</a></p>
+</article>
+<article class="story" id="hounslow" aria-labelledby="hounslow-heading">
+<p class="borough">Hounslow</p>
+<h3 id="hounslow-heading">Two kinds of public landmark</h3>
+<p class="place">Brentford and Chiswick</p>
+<p class="copy">Brentford’s drinking fountain marked a busy market junction. Its form makes sense when you picture it surrounded by people passing through. In Chiswick, the lamps along the Mall belong to a quieter riverside street and are recognised in the local conservation appraisal.</p>
+<p class="copy">Look at where the two objects are placed. The fountain gives a junction a focus, while the lamps sit along the edge of a route. Both became part of how people recognise the street around them.</p>
+<p class="sources"><a href="https://www.heritageoflondon.org/projects/brentford-drinking-fountain">Heritage of London Trust</a> <a href="https://www.hounslow.gov.uk/downloads/file/13337/old-chiswick-conservation-area-appraisal-updated-january-2020-#page=37">Old Chiswick conservation appraisal</a></p>
+</article>
+<article class="story" id="islington" aria-labelledby="islington-heading">
+<p class="borough">Islington</p>
+<h3 id="islington-heading">Three lanterns at one point</h3>
+<p class="place">Liverpool Road · 1961</p>
+<p class="copy">The London Picture Archive records this Liverpool Road lamp in 1961. Its lanterns branch in several directions from a single post. In a photo of a residential street, that branching silhouette can be easier to recognise than the detail of each lantern.</p>
+<p class="copy">Look for the point at which the arms meet. That is the part that lets a single column carry several light sources. The archive date places this elaborate piece of street furniture in a post-war street scene.</p>
+<p class="sources"><a href="https://www.londonpicturearchive.org.uk/view-item?i=78672">London Picture Archive, SC_PHL_01_189_61_997</a></p>
+</article>
+<article class="story" id="kensington-and-chelsea" aria-labelledby="kensington-and-chelsea-heading">
+<p class="borough">Kensington &amp; Chelsea</p>
+<h3 id="kensington-and-chelsea-heading">The mark of a local maker</h3>
+<p class="place">Tryon Street and Albert Bridge</p>
+<p class="copy">A Chelsea Society report records the Chelsea Vestry initials on the Tryon Street standard and discusses the locally cast standards made for Albert Bridge. One detail records who commissioned public equipment. The other shows how closely the design of a lamp could be tied to its setting.</p>
+<p class="copy">Compare the small detail on the Tryon Street ironwork with the outline of the bridge lamps. They tell two complementary stories about local identity: one made legible with lettering, the other built into the shape of the object.</p>
+<p class="sources"><a href="https://chelseasociety.org.uk/wp-content/uploads/2021/06/1956-Annual-Report.pdf#page=47">The Chelsea Society’s 1956 annual report</a></p>
+</article>
+<article class="story" id="kingston-upon-thames" aria-labelledby="kingston-upon-thames-heading">
+<p class="borough">Kingston upon Thames</p>
+<h3 id="kingston-upon-thames-heading">One original standard survives</h3>
+<p class="place">Kingston Bridge · opened 1828</p>
+<p class="copy">Edward Lapidge’s Kingston Bridge opened in 1828 and was widened in 1914. Its listing records one surviving original cast-iron lamp standard. That makes the standard a small but valuable piece of evidence for the lighting built into the earlier crossing.</p>
+<p class="copy">The word “original” matters here because a bridge can retain its overall character while parts are added or replaced. Look at the surviving standard as part of the bridge itself, alongside the larger changes made to carry more traffic.</p>
+<p class="sources"><a href="https://historicengland.org.uk/listing/the-list/list-entry/1300232">Historic England, entry 1300232</a></p>
+</article>
+<article class="story" id="lambeth" aria-labelledby="lambeth-heading">
+<p class="borough">Lambeth</p>
+<h3 id="lambeth-heading">Art Nouveau at pavement level</h3>
+<p class="place">Lambeth Road · standard 113</p>
+<p class="copy">Lambeth’s listed-building gazetteer describes the cast-iron standard on Lambeth Road, including its Art Nouveau decoration and the number 113 cast on the back. Each detail tells you something different about the same object.</p>
+<p class="copy">Look low on the post for the decoration, then think about the numbered back. The front gives the fitting a visual character on the street. The number shows that an ornamental lamp was still part of a system whose individual fittings could be identified.</p>
+<p class="sources"><a href="https://www.lambeth.gov.uk/sites/default/files/2021-03/pl-listed-buildings-beginning-with-l.pdf#page=18">Lambeth’s gazetteer of listed buildings</a></p>
+</article>
+<article class="story" id="lewisham" aria-labelledby="lewisham-heading">
+<p class="borough">Lewisham</p>
+<h3 id="lewisham-heading">A gas lamp that also ventilated</h3>
+<p class="place">New Cross Road · 1897</p>
+<p class="copy">The New Cross Road fitting was installed in 1897 for public lavatories. Historic England describes a lamp at the top and a ventilating pipe inside the column. The gas mantle could burn off gases drawn up from below. The column followed an Egyptian-style design by Alexander “Greek” Thomson and was cast in Glasgow.</p>
+<p class="copy">Look at the post as a piece of equipment as well as ornament. Its unusual proportions make more sense once you know it needed to carry more than a lamp.</p>
+<p class="sources"><a href="https://historicengland.org.uk/images-books/publications/dlsg-street-furniture/heag118-street-furniture-lsg#page=8">Historic England’s guide to street furniture</a></p>
+</article>
+<article class="story" id="merton" aria-labelledby="merton-heading">
+<p class="borough">Merton</p>
+<h3 id="merton-heading">Lighting the clock as well as the street</h3>
+<p class="place">Mitcham · Jubilee Clocktower</p>
+<p class="copy">Merton Council records that gas lamps illuminated the Jubilee Clocktower’s face and that its restoration used electric lighting. Lighting a clock is a different task from lighting a road: the point is to make a single surface readable at a distance.</p>
+<p class="copy">The Collbrans Corner view gives that detail some company. Seen alongside the clocktower, it suggests two reasons to light a public space. People needed to see where they were going, and they also needed to see something specific once they got there.</p>
+<p class="sources"><a href="https://news.merton.gov.uk/2014/11/21/much-loved-mitcham-clock-tower-goes-for-a-facelift/">Merton Council’s clocktower restoration record</a></p>
+</article>
+<article class="story" id="newham" aria-labelledby="newham-heading">
+<p class="borough">Newham</p>
+<h3 id="newham-heading">Lamps for a railway and a gasworks</h3>
+<p class="place">North Woolwich and Twelvetrees Crescent</p>
+<p class="copy">North Woolwich’s platform standards lit a place where people waited and boarded trains. Their significance is in their relationship to the station platform as much as the ironwork of any one standard.</p>
+<p class="copy">The Gas Light and Coke Company’s memorial lamp at Twelvetrees Crescent used the industry’s own product in a commemorative fitting. A lamp for passengers and a lamp for remembrance serve different purposes, even though both belong to East London’s industrial landscape.</p>
+<p class="sources"><a href="https://historicengland.org.uk/listing/heritage-at-risk/search-register/list-entry/49950">North Woolwich platform standards</a> <a href="https://historicengland.org.uk/listing/the-list/list-entry/1392547">Gas Light and Coke Company War Memorial Lamp</a></p>
+</article>
+<article class="story" id="redbridge" aria-labelledby="redbridge-heading">
+<p class="borough">Redbridge</p>
+<h3 id="redbridge-heading">Carrying light out from the kerb</h3>
+<p class="place">Ilford Broadway and Cranbrook Road</p>
+<p class="copy">In the Edwardian view of Ilford Broadway, lanterns hang over the street. The later Cranbrook Road photograph shows an arched column reaching out to suspend a lantern. A 2012 council study records the Cranbrook Road fittings.</p>
+<p class="copy">Trace the route from the support to the light in each image. The two arrangements use different hardware to address a similar problem: the edge of the street is where supports can stand, while the roadway needs light farther in.</p>
+<p class="sources"><a href="https://www.redbridge.gov.uk/media/cp3l4agt/lbr-273-ilford-urban-integration-study-final-report-april2012.pdf#page=63">Redbridge Council’s Ilford Urban Integration Study</a></p>
+</article>
+<article class="story" id="richmond-upon-thames" aria-labelledby="richmond-upon-thames-heading">
+<p class="borough">Richmond upon Thames</p>
+<h3 id="richmond-upon-thames-heading">Cast iron on the green and the bridge</h3>
+<p class="place">Kew Green and Richmond Bridge</p>
+<p class="copy">Richmond’s conservation appraisal records early cast-iron gas lamps around Kew Green. Nearby fittings in a Victorian style make the green a good place to compare the appearance of old lamps and later ones styled to sit alongside them.</p>
+<p class="copy">At Richmond Bridge the standard reads differently. From a distance, its outline forms part of the crossing and the river view. The two settings show how a lamp can belong to a group on the green or stand out in the silhouette of a bridge.</p>
+<p class="sources"><a href="https://www.richmond.gov.uk/services/planning/conservation_and_urban_design/conservation_areas/kew_green_conservation_area_appraisal">Richmond Council’s Kew Green conservation appraisal</a></p>
+</article>
+<article class="story" id="southwark" aria-labelledby="southwark-heading">
+<p class="borough">Southwark</p>
+<h3 id="southwark-heading">Two ways to adapt a gas fitting</h3>
+<p class="place">Southampton Way and Canal Grove</p>
+<p class="copy">Historic England describes the Southampton Way post as a lamp fitting incorporating an old hand pump. The thicker lower part makes more sense once you know what it was made for. On Canal Grove, an archive photograph documents a gas lamp that acquired an electric light, an arm and a timer.</p>
+<p class="copy">The two fittings show different kinds of reuse. At Southampton Way an older object became part of a lamp post. On Canal Grove, a lamp post already in place was adapted to carry new equipment.</p>
+<p class="sources"><a href="https://historicengland.org.uk/listing/the-list/list-entry/1385912">Southampton Way hand-pump lamp post</a> <a href="https://historicengland.org.uk/images-books/photos/item/DP102163">Canal Grove conversion</a></p>
+</article>
+<article class="story" id="sutton" aria-labelledby="sutton-heading">
+<p class="borough">Sutton</p>
+<h3 id="sutton-heading">A lantern on a curved arm</h3>
+<p class="copy">The detail to look for is the curved arm, which carries the lantern away from the wall and out over the path. The upright and the arm do different jobs: one puts the support close to the edge, and the other places the light where someone walking past needs it.</p>
+</article>
+<article class="story" id="tower-hamlets" aria-labelledby="tower-hamlets-heading">
+<p class="borough">Tower Hamlets</p>
+<h3 id="tower-hamlets-heading">Lamps at a riverside approach and a square</h3>
+<p class="place">King Henry’s Stairs and Spital Square</p>
+<p class="copy">The standard at King Henry’s Stairs stands at the approach to the Thames. In the Spital Square photograph, buildings frame the lamp instead. The two records are a useful reminder to look at the space around a listed fitting as well as the fitting itself.</p>
+<p class="copy">At the stairs, lighting helps pick out a change in level and a route towards water. In the square, a post stands within an enclosed group of streets and buildings. The task and the setting shape how each one reads.</p>
+<p class="sources"><a href="https://historicengland.org.uk/listing/the-list/list-entry/1065810">King Henry’s Stairs</a> <a href="https://historicengland.org.uk/images-books/photos/item/IOE01/01553/06">Spital Square</a></p>
+</article>
+<article class="story" id="waltham-forest" aria-labelledby="waltham-forest-heading">
+<p class="borough">Waltham Forest</p>
+<h3 id="waltham-forest-heading">Street lamps under tram wires</h3>
+<p class="place">Hoe Street and the Rising Sun</p>
+<p class="copy">Electric trams reached Hoe Street in the early twentieth century. The two poster views put the lamps alongside that new transport equipment, in streets where several kinds of hardware were competing for the same overhead space.</p>
+<p class="copy">Try following the lines in each image. Tram wires run on through the scene, while lamp arms end at the lantern. Once you pick out those different shapes, a busy historic street becomes much easier to read.</p>
+<p class="sources"><a href="https://www.wffhs.org.uk/wstow.php">Waltham Forest Family History Society</a></p>
+</article>
+<article class="story" id="wandsworth" aria-labelledby="wandsworth-heading">
+<p class="borough">Wandsworth</p>
+<h3 id="wandsworth-heading">A column that outlasted its original junction</h3>
+<p class="place">Tooting Broadway and Mitcham Road</p>
+<p class="copy">The five-lantern fitting once stood at the junction on Tooting High Street. Streetlight Online records its move to a refuge on Mitcham Road as the junction changed. The new setting let an elaborate piece of ironwork survive after its original spot had changed.</p>
+<p class="copy">Look at the number of lamps and how they branch from the column. This is street lighting designed to be seen from several directions. That same shape makes the fitting recognisable after the move.</p>
+<p class="sources"><a href="https://www.streetlightonline.co.uk/12J.htm">Streetlight Online’s column record</a></p>
+</article>
+<article class="story" id="westminster" aria-labelledby="westminster-heading">
+<p class="borough">Westminster</p>
+<h3 id="westminster-heading">A working gas light in layers</h3>
+<p class="place">Cecil Court · columns around 1890</p>
+<p class="copy">Historic England dates the Cecil Court cast-iron columns to around 1890. The Rochester lanterns above them were probably fitted around 1930. Looking from the base to the lantern is a way to read two periods of lighting on a single post.</p>
+<p class="copy">That layering is the interesting part. When a lantern needed updating, the column could carry on doing its job. The gaslights preserve some of that history in their visible parts, as well as in the way they are powered.</p>
+<p class="sources"><a href="https://historicengland.org.uk/listing/the-list/list-entry/1488411">Historic England, entry 1488411</a></p>
+</article></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Street Lights of London</span>
+    <nav aria-label="Footer">
+      <a id="repo-link" href="https://github.com/tinalansdell/street-lights-of-london">View source on GitHub</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </div>
+</footer>
+<script>
+const search = document.querySelector('#search');
+const stories = Array.from(document.querySelectorAll('.story'));
+const index = document.querySelector('.index-list');
+const status = document.querySelector('#search-status');
+
+function normalise(value) {
+  return value.toLocaleLowerCase('en-GB').replaceAll('&', 'and').replace(/[’']/g, '');
+}
+
+function updateResults() {
+  const terms = normalise(search.value).trim().split(/\s+/).filter(Boolean);
+  let count = 0;
+  stories.forEach((story, i) => {
+    const matching = terms.every(term => normalise(story.textContent).includes(term));
+    story.hidden = !matching;
+    index.children[i].hidden = !matching;
+    if (matching) count++;
+  });
+  status.textContent = !terms.length ? '' : count
+    ? count + (count === 1 ? ' matching story' : ' matching stories')
+    : 'No matching stories. Try a different borough or street.';
+}
+
+function showLinkedStory() {
+  if (!location.hash || !search.value) return;
+  const story = stories.find(entry => '#' + entry.id === location.hash);
+  if (story?.hidden) {
+    search.value = '';
+    updateResults();
+    story.scrollIntoView();
+  }
+}
+
+document.querySelector('#search-tools').hidden = false;
+search.addEventListener('input', updateResults);
+window.addEventListener('hashchange', showLinkedStory);
+showLinkedStory();
+
+const repoLink = document.querySelector('#repo-link');
+if (!repoLink.hasAttribute('href')) {
+  const pagesHost = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+  if (pagesHost) {
+    const owner = pagesHost[1];
+    const project = location.pathname.split('/').filter(Boolean)[0];
+    const repo = project && project !== 'index.html' ? project : owner + '.github.io';
+    repoLink.href = 'https://github.com/' + owner + '/' + encodeURIComponent(repo);
+    repoLink.hidden = false;
+  }
+}
+
+</script>
+</body>
+</html>
