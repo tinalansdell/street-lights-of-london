@@ -1,0 +1,297 @@
+{
+  "hillingdon": [
+    {
+      "file": "23_Hillingdon_Uxbridge_Odeon_Trolleybus.jpg",
+      "description": "A trolleybus passing the Odeon in Uxbridge"
+    },
+    {
+      "file": "24_Hillingdon_Uxbridge_High_Street_1904.jpg",
+      "description": "An early Uxbridge High Street view",
+      "credit": "Hillingdon Local Studies, Archives & Museum Service",
+      "url": "https://www.metrobankonline.co.uk/globalassets/documents/customer_documents/murals/uxbridge-mural.pdf"
+    }
+  ],
+  "harrow": [
+    {
+      "file": "21_Harrow_South_Hill_Avenue_Toll_Gates_1920.jpg",
+      "description": "Toll gate on South Hill Avenue, around 1920",
+      "credit": "Harrow Council · South Hill Avenue appraisal",
+      "url": "https://www.harrow.gov.uk/downloads/file/24034/south-hill-ave-appraisal#page=1"
+    }
+  ],
+  "ealing": [
+    {
+      "file": "14_Ealing_Common_Cast_Iron_Gas_Lamp.jpg",
+      "description": "Cast-iron gas lamp on Ealing Common",
+      "credit": "Ealing Council · Ealing Common appraisal, p. 30",
+      "url": "https://www.ealing.gov.uk/download/downloads/id/2095/ealing_common_area_appraisal.pdf#page=30"
+    }
+  ],
+  "brent": [
+    {
+      "file": "06_Brent_Stonebridge_Park_1907.jpg",
+      "description": "Street scene in Stonebridge Park"
+    },
+    {
+      "file": "07_Brent_Chamberlayne_Road_Three_Armed_Column.jpg",
+      "description": "Three-armed column on Chamberlayne Road",
+      "credit": "Brent Council · Kensal Rise appraisal",
+      "url": "https://www.brent.gov.uk/-/media/files/resident-documents/planning-and-bc-documents/kensal_rise_ca_appraisal.pdf#page=29"
+    }
+  ],
+  "barnet": [
+    {
+      "file": "03_Barnet_High_Barnet_Street_Scene.jpg",
+      "description": "An early High Barnet street scene"
+    },
+    {
+      "file": "04_Barnet_High_Street_Looking_South_1923.jpg",
+      "description": "High Street, Barnet, looking south",
+      "credit": "The Francis Frith Collection · B708016",
+      "url": "https://www.francisfrith.com/uk/barnet/barnet-high-street-1950_b708016"
+    }
+  ],
+  "tower-hamlets": [
+    {
+      "file": "45_Tower_Hamlets_King_Henrys_Stairs_Victorian_Lamp.jpg",
+      "description": "Lamp standard at King Henry’s Stairs"
+    },
+    {
+      "file": "46_Tower_Hamlets_Spital_Square_Street_Lamp.jpg",
+      "description": "Street lamp in Spital Square"
+    }
+  ],
+  "waltham-forest": [
+    {
+      "file": "48_Waltham_Forest_Henry_Taylor_Hoe_Street.jpg",
+      "description": "Street scene on Hoe Street"
+    },
+    {
+      "file": "47_Waltham_Forest_Rising_Sun_1904.jpg",
+      "description": "A street scene by the Rising Sun"
+    }
+  ],
+  "newham": [
+    {
+      "file": "36_Newham_North_Woolwich_Station_Lamp_Standards.jpg",
+      "description": "Platform lamp standards at North Woolwich"
+    },
+    {
+      "file": "37_Newham_Twelvetrees_Crescent_Memorial_Lamp.jpg",
+      "description": "Gas Light and Coke Company memorial lamp"
+    }
+  ],
+  "redbridge": [
+    {
+      "file": "38_Redbridge_Cranbrook_Road_Arched_Lighting.jpg",
+      "description": "Arched street-lighting column on Cranbrook Road",
+      "credit": "Hyder / BDP · Ilford Urban Integration Study, 2012",
+      "url": "https://www.redbridge.gov.uk/media/cp3l4agt/lbr-273-ilford-urban-integration-study-final-report-april2012.pdf#page=63"
+    },
+    {
+      "file": "39_Redbridge_Ilford_Broadway_Hanging_Lamps_Edwardian.jpg",
+      "description": "Hanging street lights over Ilford Broadway"
+    }
+  ],
+  "barking-and-dagenham": [
+    {
+      "file": "01_Barking_Dagenham_Experimental_Lamps_1966.jpg",
+      "description": "Sample lamp-post installation, Barking, 1966",
+      "credit": "Barking & Dagenham Archives · Egbert Smart Collection, 1966",
+      "url": "https://boroughphotos.org/barkinganddagenham/lighting-showing-specially-erected-sample-lamp-posts-at-barking-1966/"
+    },
+    {
+      "file": "02_Barking_Dagenham_St_Albans_Church_1967.jpg",
+      "description": "Street lighting outside St Alban’s, Barking and Dagenham"
+    }
+  ],
+  "hounslow": [
+    {
+      "file": "25_Hounslow_Brentford_Fountain_2022.jpg",
+      "description": "Brentford drinking fountain"
+    },
+    {
+      "file": "26_Hounslow_Chiswick_Mall_1910.jpg",
+      "description": "Historic street scene on Chiswick Mall"
+    }
+  ],
+  "richmond-upon-thames": [
+    {
+      "file": "40_Richmond_Kew_Green_Historic_Gas_Lamps.jpg",
+      "description": "Historic gas lamps at Kew Green"
+    },
+    {
+      "file": "41_Richmond_Richmond_Bridge_Lamp_Standard_Geograph.jpg",
+      "description": "Lamp standard on Richmond Bridge"
+    }
+  ],
+  "kingston-upon-thames": [
+    {
+      "file": "30_Kingston_Kingston_Bridge_Original_Lamp.jpg",
+      "description": "Surviving cast-iron lamp standard on Kingston Bridge"
+    }
+  ],
+  "kensington-and-chelsea": [
+    {
+      "file": "28_Kensington_Chelsea_Tryon_Street_Lamp.jpg",
+      "description": "Historic ironwork on Tite Street and Tryon Street",
+      "credit": "The Chelsea Society · Annual Report, 1956",
+      "url": "https://chelseasociety.org.uk/wp-content/uploads/2021/06/1956-Annual-Report.pdf#page=46"
+    },
+    {
+      "file": "29_Kensington_Chelsea_Albert_Bridge_Lamp.jpg",
+      "description": "Bridge and street-lighting details from the Chelsea Society plate",
+      "credit": "The Chelsea Society · Annual Report, 1956",
+      "url": "https://chelseasociety.org.uk/wp-content/uploads/2021/06/1956-Annual-Report.pdf#page=47"
+    }
+  ],
+  "merton": [
+    {
+      "file": "34_Merton_Collbrans_Corner_1895.jpg",
+      "description": "Collbrans Corner, Mitcham"
+    },
+    {
+      "file": "35_Merton_Mitcham_Jubilee_Clocktower_1898.jpg",
+      "description": "Unveiling of the Mitcham Jubilee Clocktower, around 1898",
+      "credit": "Merton Memories · Mit_26_4-7, c.1898",
+      "url": "https://photoarchive.merton.gov.uk/collections/events-organisations/49141-unveiling-of-mitcham-clock-tower-fair-green-mitcham"
+    }
+  ],
+  "city-of-london": [
+    {
+      "file": "11_City_Gough_Square_Historic_Lamp.jpg",
+      "description": "Historic lamp in Gough Square"
+    },
+    {
+      "file": "12_City_Bishopsgate_Crosby_Hall_Street_Lamps_1890.jpg",
+      "description": "Crosby Hall and street lamps on Bishopsgate, 1890",
+      "credit": "The London Archives · LCC Photograph Library, 1890",
+      "url": "https://www.londonpicturearchive.org.uk/view-item?i=41090"
+    }
+  ],
+  "southwark": [
+    {
+      "file": "42_Southwark_Southampton_Way_Hand_Pump_Lamp.jpg",
+      "description": "Lamp post incorporating an old hand pump on Southampton Way"
+    },
+    {
+      "file": "43_Southwark_Canal_Grove_Gas_Lamp.jpg",
+      "description": "A gas fitting adapted for electric light on Canal Grove"
+    }
+  ],
+  "lewisham": [
+    {
+      "file": "32_Lewisham_New_Cross_Gate_Gas_Lamp.jpg",
+      "description": "Combined gas lamp and ventilator at New Cross Gate"
+    },
+    {
+      "file": "33_Lewisham_Lee_High_Road_Lamps.jpg",
+      "description": "Street-lighting scene on Lee High Road"
+    }
+  ],
+  "greenwich": [
+    {
+      "file": "16_Greenwich_Grand_Square_Close_Lamp.jpg",
+      "description": "A closer view of a standard at Lower Grand Square"
+    },
+    {
+      "file": "17_Greenwich_Grand_Square_Wide_Lamp.jpg",
+      "description": "The standards around Lower Grand Square"
+    }
+  ],
+  "bromley": [
+    {
+      "file": "09_Bromley_St_Mary_Cray_High_Street_1964.jpg",
+      "description": "St Mary Cray High Street and the railway arch"
+    },
+    {
+      "file": "08_Bromley_St_Mary_Cray_High_Street_1903.jpg",
+      "description": "An early view of St Mary Cray High Street"
+    }
+  ],
+  "camden": [
+    {
+      "file": "10_Camden_Bloomsbury_McDowell_Lamp.jpg",
+      "description": "McDowell electric-light column in Bloomsbury"
+    }
+  ],
+  "islington": [
+    {
+      "file": "27_Islington_Liverpool_Road_1961.jpg",
+      "description": "Three-lantern fitting on Liverpool Road"
+    }
+  ],
+  "hackney": [
+    {
+      "file": "18_Hackney_Dalston_Lane_1905.jpg",
+      "description": "Dalston Lane, around 1905",
+      "credit": "Hackney Council · Dalston Lane (West) appraisal, fig. 2",
+      "url": "https://hackney.moderngov.co.uk/documents/s52915/APPENDIX_A_-_Dalston_Lane_West_Conservation_Area_Appraisal.pdf#page=12"
+    }
+  ],
+  "havering": [
+    {
+      "file": "22_Havering_Heath_Drive_Gidea_Park.jpg",
+      "description": "Lamp standard on Heath Drive, Gidea Park, 2009",
+      "credit": "Robert Lamb · Geograph, 2009 · CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Victorian_(or_modern_replica)_lamp_post_on_Heath_Drive_-_geograph.org.uk_-_1479910.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  ],
+  "haringey": [
+    {
+      "file": "20_Haringey_Northwood_Road_Lamp_Pair.jpg",
+      "description": "The matching Northwood Road lamp standards"
+    }
+  ],
+  "enfield": [
+    {
+      "file": "15_Enfield_Enfield_Town_Looking_South.jpg",
+      "description": "Enfield Town, looking south"
+    }
+  ],
+  "croydon": [
+    {
+      "file": "13_Croydon_North_End_Street_Lamp_1912.jpg",
+      "description": "Street lamp and tram wires on North End, Croydon"
+    }
+  ],
+  "sutton": [
+    {
+      "file": "44_Sutton_Potterill_Lane_Gas_Lamp_Standards.jpg",
+      "description": "Lamp with a curved arm beside a wall"
+    }
+  ],
+  "wandsworth": [
+    {
+      "file": "49_Wandsworth_Tooting_Broadway_Lamp_Signpost.jpg",
+      "description": "Five-lantern column at Tooting Broadway"
+    }
+  ],
+  "lambeth": [
+    {
+      "file": "31_Lambeth_113_Lambeth_Road_Art_Nouveau_Lamp.jpg",
+      "description": "Decorated lamp standard on Lambeth Road"
+    }
+  ],
+  "bexley": [
+    {
+      "file": "05_Bexley_Lamplighter_Bridgen_School_1901.jpg",
+      "description": "Lamplighter outside Bridgen School, around 1901",
+      "credit": "Bexley Council · Changing Times",
+      "url": "https://www.bexley.gov.uk/sites/default/files/2020-07/Changing-Times-education-booklet.pdf#page=22"
+    }
+  ],
+  "hammersmith-and-fulham": [
+    {
+      "file": "19_Hammersmith_Fulham_Putney_Bridge_Lamp_1983.jpg",
+      "description": "Branching ironwork on Putney Bridge"
+    }
+  ],
+  "westminster": [
+    {
+      "file": "50_Westminster_Cecil_Court_Historic_Gas_Lamp.jpg",
+      "description": "Gas lighting in Cecil Court"
+    }
+  ]
+}
