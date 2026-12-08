@@ -126,7 +126,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 @media screen and (max-width: 46rem) {
   .gallery { flex-direction: column; }
   .gallery figure { flex: none; width: 100%; }
-  .gallery img { max-height: 32rem; }
+  .gallery img {
+    width: auto;
+    max-width: 100%;
+    max-height: 32rem;
+  }
 }
 @media screen and (min-width: 46.01rem) {
   .stories-grid--illustrated .gallery { gap: clamp(1rem,2vw,1.7rem); }
@@ -545,18 +549,6 @@ document.querySelector('#search-tools').hidden = false;
 search.addEventListener('input', updateResults);
 window.addEventListener('hashchange', showLinkedStory);
 showLinkedStory();
-
-const repoLink = document.querySelector('#repo-link');
-if (!repoLink.hasAttribute('href')) {
-  const pagesHost = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
-  if (pagesHost) {
-    const owner = pagesHost[1];
-    const project = location.pathname.split('/').filter(Boolean)[0];
-    const repo = project && project !== 'index.html' ? project : owner + '.github.io';
-    repoLink.href = 'https://github.com/' + owner + '/' + encodeURIComponent(repo);
-    repoLink.hidden = false;
-  }
-}
 
 </script>
 </body>
